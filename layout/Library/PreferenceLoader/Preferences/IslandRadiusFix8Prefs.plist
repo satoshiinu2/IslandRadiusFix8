@@ -1,0 +1,10 @@
+{
+	entry = {
+		bundle = IslandRadiusFix8Prefs;
+		cell = PSLinkCell;
+		detail = "IRFPrefsRootListController";
+		icon = "icon.png";
+		isController = YES;
+		label = IslandRadiusFix8;
+	};
+}

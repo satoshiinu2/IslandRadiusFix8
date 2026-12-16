@@ -1,0 +1,9 @@
+Package: com.satoshiinu.islandradiusfix8
+Name: IslandRadiusFix8
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Caps the corner radius of the expanded Dynamic Island so it stays a rounded rectangle instead of a capsule on devices without a hardware island. Adjustable from Settings.
+Maintainer: satoshiinu
+Author: satoshiinu
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000), preferenceloader
