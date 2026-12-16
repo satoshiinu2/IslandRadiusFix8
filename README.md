@@ -15,13 +15,20 @@ radius to half its height. On island hardware that is capped at about
 44 pt, but on an iPhone 8 (iOS 16.7.11) the expanded presentation is
 352x203.5 pt with a corner radius of 101.75 pt — a capsule.
 
+The compact presentation has the opposite problem: the curtain view
+behind the pill gets a corner radius of -11.33 pt (the negative of
+its y origin), which renders as square corners whenever nothing is
+playing.
+
 This tweak hooks `-[CALayer setCornerRadius:]` in SpringBoard and
-caps the radius for the views that make up the aperture presentation
-(the container, its content view, the backdrop/keyline views and the
-gain map views, plus plain UIViews under the aperture window).
-Clamping at set time, inside the layout flow, is essential: rewriting
-the radius from outside afterwards crashes SpringBoard (verified with
-Frida).
+clamps the radius for the views that make up the aperture
+presentation (the container, its content view, the backdrop/keyline
+views, the gain map views and the curtain, plus plain UIViews under
+the aperture window): capped at the configured maximum when
+expanded, and raised to half the view height when negative.
+Clamping at set time, inside the layout flow, is essential:
+rewriting the radius from outside afterwards crashes SpringBoard
+(verified with Frida).
 
 ## Settings
 

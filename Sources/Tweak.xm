@@ -9,11 +9,18 @@
 // island becomes a capsule instead of the rounded rectangle seen on
 // island hardware (where the radius is capped at about 44 pt).
 //
+// The compact presentation has the opposite problem: the curtain
+// view behind the pill gets a corner radius of -11.33 pt (the
+// negative of its y origin, a notch-device calculation gone wrong),
+// which renders as square corners whenever nothing is playing.
+//
 // This tweak hooks -[CALayer setCornerRadius:] in SpringBoard and
-// caps the radius for the views that make up the aperture
-// presentation. Clamping at set time, inside the layout flow, is
-// essential: rewriting the radius from outside afterwards crashes
-// SpringBoard (verified with Frida on iOS 16.7.11).
+// clamps the radius for the views that make up the aperture
+// presentation: capped at the configured maximum when expanded, and
+// raised to half the view height when negative. Clamping at set
+// time, inside the layout flow, is essential: rewriting the radius
+// from outside afterwards crashes SpringBoard (verified with Frida
+// on iOS 16.7.11).
 
 static NSString *const IRFPrefsDomain = @"com.satoshiinu.islandradiusfix8";
 static NSString *const IRFPrefsChangedNotification = @"com.satoshiinu.islandradiusfix8/prefschanged";
@@ -73,6 +80,7 @@ static BOOL IRFIsApertureClassName(NSString *className) {
             @"_SBAdaptiveKeyLineBackdropView",
             @"_SBSystemApertureGainMapView",
             @"_SBGainMapView",
+            @"_SBSystemApertureMagiciansCurtainView",
         ]];
     });
     return [classNames containsObject:className];
@@ -93,13 +101,20 @@ static BOOL IRFIsInApertureWindow(UIView *view) {
 %hook CALayer
 
 - (void)setCornerRadius:(CGFloat)radius {
-    if (IRFEnabled && radius > IRFCapRadius) {
+    if (IRFEnabled && (radius > IRFCapRadius || radius < 0)) {
         id delegate = self.delegate;
         if ([delegate isKindOfClass:[UIView class]]) {
             UIView *view = (UIView *)delegate;
             if (IRFIsApertureClassName(NSStringFromClass([view class])) ||
                 ([view isMemberOfClass:[UIView class]] && IRFIsInApertureWindow(view))) {
-                radius = IRFCapRadius;
+                if (radius > IRFCapRadius) {
+                    radius = IRFCapRadius;
+                } else {
+                    // Negative radius (the compact curtain on
+                    // non-notch devices) renders as square corners.
+                    // Half the height restores the pill shape.
+                    radius = MIN(view.bounds.size.height / 2.0, IRFCapRadius);
+                }
             }
         }
     }
