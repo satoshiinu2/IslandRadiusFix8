@@ -49,6 +49,14 @@ the Dynamic Island on your device, such as VisibleIsland.
 Builds rootless (`iphoneos-arm64`) and rootful (`iphoneos-arm`)
 packages into `packages/`. Requires [Theos](https://theos.dev).
 
+## Development
+
+Developed with AI assistance (Muse). The root cause was found by
+inspecting SpringBoard's view hierarchy with Frida on a real iPhone 8:
+the expanded island's corner radius was set to half its height,
+turning it into a capsule. Implementation and packaging were done in
+collaboration with the AI, and the result was tested on-device.
+
 ## License
 
 MIT
