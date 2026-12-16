@@ -10,7 +10,7 @@
 			<key>label</key>
 			<string>IslandRadiusFix8</string>
 			<key>footerText</key>
-			<string>Caps the corner radius of the expanded Dynamic Island so it stays a rounded rectangle instead of a capsule. Changes apply the next time the island expands. Values below about 18 also affect the compact pill.</string>
+			<string>Caps the corner radius of the expanded Dynamic Island so it stays a rounded rectangle instead of a capsule, and fixes the square compact island when nothing is playing. Cap changes apply the next time the island expands. Values below about 18 also affect the compact pill.</string>
 		</dict>
 		<dict>
 			<key>cell</key>
@@ -23,6 +23,20 @@
 			<string>enabled</string>
 			<key>label</key>
 			<string>Enabled</string>
+			<key>PostNotification</key>
+			<string>com.satoshiinu.islandradiusfix8/prefschanged</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.satoshiinu.islandradiusfix8</string>
+			<key>key</key>
+			<string>fixSquareCompact</string>
+			<key>label</key>
+			<string>Fix Square Compact Island</string>
 			<key>PostNotification</key>
 			<string>com.satoshiinu.islandradiusfix8/prefschanged</string>
 		</dict>

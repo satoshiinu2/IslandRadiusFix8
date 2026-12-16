@@ -34,7 +34,10 @@ rewriting the radius from outside afterwards crashes SpringBoard
 
 Settings → IslandRadiusFix8:
 
-- **Enabled** — turn the cap on or off.
+- **Enabled** — turn the tweak on or off.
+- **Fix Square Compact Island** — raise the compact curtain's
+  negative corner radius to half its height so the idle island stays
+  a pill instead of a square. On by default.
 - **Corner Radius Cap** — 0–80 pt, default 44. Changes apply the next
   time the island expands; no respring needed. Values below about 18
   also affect the compact pill.

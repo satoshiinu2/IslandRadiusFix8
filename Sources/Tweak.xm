@@ -29,6 +29,7 @@ static const CGFloat IRFDefaultCapRadius = 44.0;
 static const CGFloat IRFMaxCapRadius = 80.0;
 
 static BOOL IRFEnabled = YES;
+static BOOL IRFFixSquareCompact = YES;
 static CGFloat IRFCapRadius = IRFDefaultCapRadius;
 
 static NSDictionary *IRFLoadPrefsDictionary(void) {
@@ -55,6 +56,9 @@ static void IRFReloadPrefs(void) {
 
     NSNumber *enabled = prefs[@"enabled"];
     IRFEnabled = enabled ? enabled.boolValue : YES;
+
+    NSNumber *fixSquareCompact = prefs[@"fixSquareCompact"];
+    IRFFixSquareCompact = fixSquareCompact ? fixSquareCompact.boolValue : YES;
 
     NSNumber *cap = prefs[@"capRadius"];
     CGFloat value = cap ? (CGFloat)cap.doubleValue : IRFDefaultCapRadius;
@@ -101,7 +105,7 @@ static BOOL IRFIsInApertureWindow(UIView *view) {
 %hook CALayer
 
 - (void)setCornerRadius:(CGFloat)radius {
-    if (IRFEnabled && (radius > IRFCapRadius || radius < 0)) {
+    if (IRFEnabled && (radius > IRFCapRadius || (radius < 0 && IRFFixSquareCompact))) {
         id delegate = self.delegate;
         if ([delegate isKindOfClass:[UIView class]]) {
             UIView *view = (UIView *)delegate;
